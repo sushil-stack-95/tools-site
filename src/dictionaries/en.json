@@ -1,0 +1,241 @@
+{
+  "nav": {
+    "finance": "Finance",
+    "image": "Image",
+    "pdf": "PDF",
+    "utility": "Utility"
+  },
+  "footer": {
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms",
+    "copyright": "© {year} {siteName}. All tools run in your browser."
+  },
+  "buttons": {
+    "calculate": "Calculate",
+    "compress": "Compress",
+    "resize": "Resize",
+    "convert": "Convert",
+    "download": "Download",
+    "merge": "Merge",
+    "split": "Split",
+    "createPdf": "Create PDF",
+    "extractPages": "Extract Pages"
+  },
+  "breadcrumb": {
+    "home": "Home"
+  },
+  "sections": {
+    "faq": "Frequently Asked Questions",
+    "relatedTools": "Related Tools",
+    "guide": "Guide"
+  },
+  "homepage": {
+    "badge": "100% Free & Browser-Based",
+    "title": "Free Online Calculators & Tools",
+    "subtitle": "EMI, SIP, GST, tax calculators and image/PDF tools. Free, fast, and private.",
+    "searchPlaceholder": "Search tools (e.g. EMI, PDF, Image)...",
+    "allTools": "All Tools",
+    "noResults": "No tools found matching your search.",
+    "openTool": "Open Tool →",
+    "ourProductsTitle": "Our Other Software & Products",
+    "ourProductsSubtitle": "Explore more apps and software built by our team.",
+    "visitProduct": "Visit Website ↗",
+    "features": {
+      "browserBased": "100% Client-Side",
+      "noSignup": "No Signup Required",
+      "fastPrivate": "Fast & Private"
+    },
+    "categories": {
+      "finance": {
+        "name": "Finance Calculators",
+        "desc": "EMI, SIP, GST, tax and investment calculators"
+      },
+      "image": {
+        "name": "Image Tools",
+        "desc": "Compress, resize and convert images"
+      },
+      "pdf": {
+        "name": "PDF Tools",
+        "desc": "Merge, split and compress PDFs"
+      },
+      "utility": {
+        "name": "Utility Calculators",
+        "desc": "Age, percentage and other calculators"
+      }
+    }
+  },
+  "categoryPage": {
+    "description": "All {category} tools. Free, no signup, runs in browser."
+  },
+  "toolPage": {
+    "loading": "Loading tool...",
+    "adLabel": "Advertisement"
+  },
+  "errors": {
+    "notFound": "Page not found",
+    "invalidLang": "Invalid language",
+    "fileRequired": "Please select a file",
+    "processingFailed": "Processing failed. Please try another file.",
+    "invalidInput": "Please enter valid values"
+  },
+  "common": {
+    "loading": "Loading...",
+    "or": "or",
+    "and": "and"
+  },
+  "emi": {
+    "loanAmount": "Loan Amount (Rs)",
+    "interestRate": "Interest Rate (% per year)",
+    "tenure": "Tenure (years)",
+    "monthlyEmi": "Monthly EMI",
+    "totalInterest": "Total Interest",
+    "totalPayment": "Total Payment"
+  },
+  "sip": {
+    "monthlyInvestment": "Monthly Investment (Rs)",
+    "expectedReturn": "Expected Return (% per year)",
+    "timePeriod": "Time Period (years)",
+    "investedAmount": "Invested Amount",
+    "estimatedReturns": "Estimated Returns",
+    "totalValue": "Total Value"
+  },
+  "gst": {
+    "mode": "Mode",
+    "addGst": "Add GST (Exclusive)",
+    "removeGst": "Remove GST (Inclusive)",
+    "amount": "Amount (Rs)",
+    "gstRate": "GST Rate",
+    "baseAmount": "Base Amount",
+    "cgst": "CGST",
+    "sgst": "SGST",
+    "totalGst": "Total GST",
+    "finalAmount": "Final Amount"
+  },
+  "incomeTax": {
+    "annualIncome": "Annual Income (Rs)",
+    "salaried": "Salaried?",
+    "yesSalaried": "Yes (Standard Deduction applies)",
+    "noSalaried": "No",
+    "taxableIncome": "Taxable Income",
+    "tax": "Tax",
+    "cess": "Cess (4%)",
+    "totalTax": "Total Tax",
+    "disclaimer": "Estimate only. Surcharge and marginal relief not included."
+  },
+  "fd": {
+    "depositAmount": "Deposit Amount (Rs)",
+    "interestRate": "Interest Rate (% per year)",
+    "tenure": "Tenure (years)",
+    "compounding": "Compounding",
+    "monthly": "Monthly",
+    "quarterly": "Quarterly",
+    "halfYearly": "Half-Yearly",
+    "yearly": "Yearly",
+    "invested": "Invested",
+    "interestEarned": "Interest Earned",
+    "maturityAmount": "Maturity Amount"
+  },
+  "ppf": {
+    "yearlyDeposit": "Yearly Deposit (Rs, max 1,50,000)",
+    "interestRate": "Interest Rate (% per year)",
+    "tenure": "Tenure (years, min 15)",
+    "totalInvested": "Total Invested",
+    "totalInterest": "Total Interest",
+    "maturityAmount": "Maturity Amount"
+  },
+  "imageCompressor": {
+    "selectImage": "Select Image",
+    "targetSize": "Target Size (KB)",
+    "compress": "Compress",
+    "compressing": "Compressing...",
+    "original": "Original",
+    "compressed": "Compressed",
+    "download": "Download",
+    "error": "Compression failed. Try another image."
+  },
+  "imageResizer": {
+    "selectImage": "Select Image",
+    "originalDimensions": "Original: {width} x {height} px",
+    "width": "Width (px)",
+    "height": "Height (px)",
+    "lockAspectRatio": "Lock Aspect Ratio",
+    "resizeDownload": "Resize & Download"
+  },
+  "jpgToPng": {
+    "selectImage": "Select Image (JPG / PNG / WebP)",
+    "convertTo": "Convert To",
+    "png": "PNG",
+    "jpg": "JPG",
+    "webp": "WebP",
+    "convertDownload": "Convert & Download"
+  },
+  "imageToPdf": {
+    "selectImages": "Select Images (multiple allowed)",
+    "imagesSelected": "{count} image(s) selected",
+    "createPdf": "Create PDF",
+    "creating": "Creating..."
+  },
+  "mergePdf": {
+    "selectPdfs": "Select PDF files (order preserved)",
+    "fileList": "{index}. {name}",
+    "merge": "Merge",
+    "merging": "Merging...",
+    "error": "Merge failed. Password-protected or corrupt PDF."
+  },
+  "splitPdf": {
+    "selectPdf": "Select PDF",
+    "pageRange": "Pages (e.g., 1-3,5,8-10)",
+    "extractPages": "Extract Pages",
+    "error": "Split failed."
+  },
+  "compressPdf": {
+    "selectPdf": "Select PDF",
+    "compress": "Compress",
+    "original": "Original",
+    "optimized": "Optimized",
+    "download": "Download"
+  },
+  "ageCalculator": {
+    "dateOfBirth": "Date of Birth",
+    "age": "Age",
+    "totalDays": "Total Days",
+    "error": "Please enter a valid date."
+  },
+  "percentageCalculator": {
+    "percentOf": "{percent}% of {number} is?",
+    "percent": "Percentage (%)",
+    "number": "Number",
+    "whatPercent": "{value} is what % of {total}?",
+    "value": "Value",
+    "total": "Total",
+    "increaseDecrease": "Percentage Increase / Decrease",
+    "oldValue": "Old Value",
+    "newValue": "New Value",
+    "answer": "Answer",
+    "change": "Change"
+  },
+  "editPdf": {
+    "selectPdf": "Select PDF to Edit (100% in your browser)",
+    "processing": "Processing PDF in browser...",
+    "qualityExcellent": "Editable Text Layer",
+    "qualityScanned": "Scanned PDF (Add Text Mode)",
+    "addText": "+ Add Text",
+    "clickToPlace": "Click Page to Place...",
+    "resetAll": "Reset All",
+    "saveDownload": "Save & Download PDF",
+    "findPlaceholder": "Find text (e.g. old name)",
+    "replacePlaceholder": "Replace with (English or हिन्दी)",
+    "replaceAll": "Replace All",
+    "editingText": "Edit Selected Text",
+    "resetItem": "Revert",
+    "fontSize": "Size",
+    "color": "Color",
+    "clickHint": "Click any highlighted text on the page to edit it.",
+    "addHint": "Click anywhere on the page to place new text.",
+    "scrubMetadata": "Scrub PDF metadata (Title, Author) for privacy",
+    "verifiedMsg": "Old text permanently removed.",
+    "disclaimer": "Runs 100% locally in your browser. Please edit only documents you own or are authorized to modify."
+  }
+}

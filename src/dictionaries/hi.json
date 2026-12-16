@@ -1,0 +1,241 @@
+{
+  "nav": {
+    "finance": "फाइनेंस",
+    "image": "इमेज",
+    "pdf": "पीडीएफ",
+    "utility": "यूटिलिटी"
+  },
+  "footer": {
+    "about": "हमारे बारे में",
+    "contact": "संपर्क",
+    "privacy": "गोपनीयता नीति",
+    "terms": "शर्तें",
+    "copyright": "© {year} {siteName}. सभी टूल आपके ब्राउज़र में चलते हैं।"
+  },
+  "buttons": {
+    "calculate": "कैलकुलेट करें",
+    "compress": "कंप्रेस करें",
+    "resize": "रिसाइज़ करें",
+    "convert": "कन्वर्ट करें",
+    "download": "डाउनलोड",
+    "merge": "मर्ज करें",
+    "split": "स्प्लिट करें",
+    "createPdf": "पीडीएफ बनाएं",
+    "extractPages": "पेज निकालें"
+  },
+  "breadcrumb": {
+    "home": "होम"
+  },
+  "sections": {
+    "faq": "अक्सर पूछे जाने वाले सवाल",
+    "relatedTools": "संबंधित टूल",
+    "guide": "गाइड"
+  },
+  "homepage": {
+    "badge": "100% मुफ़्त और ब्राउज़र-आधारित",
+    "title": "मुफ़्त ऑनलाइन कैलकुलेटर और टूल",
+    "subtitle": "EMI, SIP, GST, टैक्स कैलकुलेटर और इमेज/पीडीएफ टूल। मुफ़्त, तेज़ और निजी।",
+    "searchPlaceholder": "टूल खोजें (जैसे EMI, PDF, Image)...",
+    "allTools": "सभी टूल",
+    "noResults": "आपकी खोज से मेल खाने वाला कोई टूल नहीं मिला।",
+    "openTool": "टूल खोलें →",
+    "ourProductsTitle": "हमारे अन्य सॉफ्टवेयर और प्रोडक्ट्स",
+    "ourProductsSubtitle": "हमारी टीम द्वारा बनाए गए अन्य ऐप्स और सॉफ्टवेयर देखें।",
+    "visitProduct": "वेबसाइट देखें ↗",
+    "features": {
+      "browserBased": "100% ब्राउज़र में",
+      "noSignup": "बिना साइनअप",
+      "fastPrivate": "तेज़ और सुरक्षित"
+    },
+    "categories": {
+      "finance": {
+        "name": "फाइनेंस कैलकुलेटर",
+        "desc": "EMI, SIP, GST, टैक्स और निवेश कैलकुलेटर"
+      },
+      "image": {
+        "name": "इमेज टूल",
+        "desc": "इमेज कंप्रेस, रिसाइज़ और कन्वर्ट करें"
+      },
+      "pdf": {
+        "name": "पीडीएफ टूल",
+        "desc": "पीडीएफ मर्ज, स्प्लिट और कंप्रेस करें"
+      },
+      "utility": {
+        "name": "यूटिलिटी कैलकुलेटर",
+        "desc": "आयु, प्रतिशत और अन्य कैलकुलेटर"
+      }
+    }
+  },
+  "categoryPage": {
+    "description": "सभी {category} टूल। मुफ़्त, बिना साइनअप, ब्राउज़र में चलते हैं।"
+  },
+  "toolPage": {
+    "loading": "टूल लोड हो रहा है...",
+    "adLabel": "विज्ञापन"
+  },
+  "errors": {
+    "notFound": "पेज नहीं मिला",
+    "invalidLang": "अमान्य भाषा",
+    "fileRequired": "कृपया फ़ाइल चुनें",
+    "processingFailed": "प्रोसेसिंग विफल। कृपया दूसरी फ़ाइल आज़माएं।",
+    "invalidInput": "कृपया मान्य मान दर्ज करें"
+  },
+  "common": {
+    "loading": "लोड हो रहा है...",
+    "or": "या",
+    "and": "और"
+  },
+  "emi": {
+    "loanAmount": "लोन राशि (₹)",
+    "interestRate": "ब्याज दर (% प्रति वर्ष)",
+    "tenure": "अवधि (वर्ष)",
+    "monthlyEmi": "मासिक EMI",
+    "totalInterest": "कुल ब्याज",
+    "totalPayment": "कुल भुगतान"
+  },
+  "sip": {
+    "monthlyInvestment": "मासिक निवेश (₹)",
+    "expectedReturn": "अपेक्षित रिटर्न (% प्रति वर्ष)",
+    "timePeriod": "समय अवधि (वर्ष)",
+    "investedAmount": "निवेश की गई राशि",
+    "estimatedReturns": "अनुमानित रिटर्न",
+    "totalValue": "कुल वैल्यू"
+  },
+  "gst": {
+    "mode": "मोड",
+    "addGst": "GST जोड़ें (एक्सक्लूसिव)",
+    "removeGst": "GST हटाएं (इन्क्लूसिव)",
+    "amount": "राशि (₹)",
+    "gstRate": "GST दर",
+    "baseAmount": "आधार राशि",
+    "cgst": "CGST",
+    "sgst": "SGST",
+    "totalGst": "कुल GST",
+    "finalAmount": "अंतिम राशि"
+  },
+  "incomeTax": {
+    "annualIncome": "वार्षिक आय (₹)",
+    "salaried": "वेतनभोगी?",
+    "yesSalaried": "हाँ (स्टैंडर्ड डिडक्शन मिलेगा)",
+    "noSalaried": "नहीं",
+    "taxableIncome": "कर योग्य आय",
+    "tax": "टैक्स",
+    "cess": "सेस (4%)",
+    "totalTax": "कुल टैक्स",
+    "disclaimer": "केवल अनुमान। सरचार्ज और मार्जिनल राहत शामिल नहीं।"
+  },
+  "fd": {
+    "depositAmount": "जमा राशि (₹)",
+    "interestRate": "ब्याज दर (% प्रति वर्ष)",
+    "tenure": "अवधि (वर्ष)",
+    "compounding": "कंपाउंडिंग",
+    "monthly": "मासिक",
+    "quarterly": "तिमाही",
+    "halfYearly": "अर्धवार्षिक",
+    "yearly": "वार्षिक",
+    "invested": "निवेश",
+    "interestEarned": "अर्जित ब्याज",
+    "maturityAmount": "मैच्योरिटी राशि"
+  },
+  "ppf": {
+    "yearlyDeposit": "वार्षिक जमा (₹, अधिकतम 1,50,000)",
+    "interestRate": "ब्याज दर (% प्रति वर्ष)",
+    "tenure": "अवधि (वर्ष, न्यूनतम 15)",
+    "totalInvested": "कुल निवेश",
+    "totalInterest": "कुल ब्याज",
+    "maturityAmount": "मैच्योरिटी राशि"
+  },
+  "imageCompressor": {
+    "selectImage": "इमेज चुनें",
+    "targetSize": "टारगेट साइज (KB)",
+    "compress": "कंप्रेस करें",
+    "compressing": "कंप्रेस हो रहा है...",
+    "original": "मूल",
+    "compressed": "कंप्रेस्ड",
+    "download": "डाउनलोड",
+    "error": "कंप्रेशन विफल। दूसरी इमेज आज़माएं।"
+  },
+  "imageResizer": {
+    "selectImage": "इमेज चुनें",
+    "originalDimensions": "मूल: {width} x {height} px",
+    "width": "चौड़ाई (px)",
+    "height": "ऊंचाई (px)",
+    "lockAspectRatio": "आस्पेक्ट रेशियो लॉक",
+    "resizeDownload": "रिसाइज़ और डाउनलोड"
+  },
+  "jpgToPng": {
+    "selectImage": "इमेज चुनें (JPG / PNG / WebP)",
+    "convertTo": "कन्वर्ट करें",
+    "png": "PNG",
+    "jpg": "JPG",
+    "webp": "WebP",
+    "convertDownload": "कन्वर्ट और डाउनलोड"
+  },
+  "imageToPdf": {
+    "selectImages": "इमेज चुनें (एकाधिक चुन सकते हैं)",
+    "imagesSelected": "{count} इमेज चुनी गई",
+    "createPdf": "PDF बनाएं",
+    "creating": "बन रहा है..."
+  },
+  "mergePdf": {
+    "selectPdfs": "PDF फाइलें चुनें (क्रम वही रहेगा)",
+    "fileList": "{index}. {name}",
+    "merge": "मर्ज करें",
+    "merging": "मर्ज हो रहा है...",
+    "error": "मर्ज विफल। पासवर्ड-प्रोटेक्टेड या करप्ट PDF।"
+  },
+  "splitPdf": {
+    "selectPdf": "PDF चुनें",
+    "pageRange": "पेज (जैसे 1-3,5,8-10)",
+    "extractPages": "पेज निकालें",
+    "error": "स्प्लिट विफल।"
+  },
+  "compressPdf": {
+    "selectPdf": "PDF चुनें",
+    "compress": "कंप्रेस करें",
+    "original": "मूल",
+    "optimized": "ऑप्टिमाइज़्ड",
+    "download": "डाउनलोड"
+  },
+  "ageCalculator": {
+    "dateOfBirth": "जन्म तिथि",
+    "age": "आयु",
+    "totalDays": "कुल दिन",
+    "error": "कृपया मान्य तिथि दर्ज करें।"
+  },
+  "percentageCalculator": {
+    "percentOf": "{percent}% of {number} कितना है?",
+    "percent": "प्रतिशत (%)",
+    "number": "संख्या",
+    "whatPercent": "{value}, {total} का कितना % है?",
+    "value": "मान",
+    "total": "कुल",
+    "increaseDecrease": "प्रतिशत वृद्धि / कमी",
+    "oldValue": "पुराना मान",
+    "newValue": "नया मान",
+    "answer": "उत्तर",
+    "change": "परिवर्तन"
+  },
+  "editPdf": {
+    "selectPdf": "एडिट करने के लिए PDF चुनें (100% आपके ब्राउज़र में)",
+    "processing": "ब्राउज़र में PDF प्रोसेस हो रहा है...",
+    "qualityExcellent": "एडिटेबल टेक्स्ट लेयर",
+    "qualityScanned": "स्कैन किया हुआ PDF (टेक्स्ट जोड़ें मोड)",
+    "addText": "+ टेक्स्ट जोड़ें",
+    "clickToPlace": "पेज पर क्लिक करके रखें...",
+    "resetAll": "सब रीसेट करें",
+    "saveDownload": "सेव और डाउनलोड करें",
+    "findPlaceholder": "खोजें (जैसे पुराना नाम)",
+    "replacePlaceholder": "बदलें (English या हिन्दी)",
+    "replaceAll": "सभी बदलें",
+    "editingText": "चुने हुए टेक्स्ट को बदलें",
+    "resetItem": "वापस करें",
+    "fontSize": "साइज़",
+    "color": "रंग",
+    "clickHint": "एडिट करने के लिए पेज पर किसी भी हाइलाइट किए गए टेक्स्ट पर क्लिक करें।",
+    "addHint": "नया टेक्स्ट रखने के लिए पेज पर कहीं भी क्लिक करें।",
+    "scrubMetadata": "गोपनीयता के लिए PDF मेटाडेटा (Title, Author) हटाएं",
+    "verifiedMsg": "पुराना टेक्स्ट पूरी तरह हटा दिया गया है।",
+    "disclaimer": "100% आपके ब्राउज़र में चलता है। कृपया केवल उन्हीं दस्तावेज़ों को एडिट करें जिनके आप मालिक या अधिकृत हैं।"
+  }
+}
