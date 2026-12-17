@@ -13,6 +13,7 @@ export default function SignPdf() {
   const [pageImgUrl, setPageImgUrl] = useState(null);
 
   const [sigMode, setSigMode] = useState('draw'); // 'draw' | 'upload'
+  const [drawnSigUrl, setDrawnSigUrl] = useState(null);
   const [uploadedSigUrl, setUploadedSigUrl] = useState(null);
   const [uploadedSigBytes, setUploadedSigBytes] = useState(null);
   const [uploadedSigType, setUploadedSigType] = useState('image/png');
@@ -26,6 +27,8 @@ export default function SignPdf() {
 
   const canvasRef = useRef(null);
   const drawingRef = useRef(false);
+  const draggingSigRef = useRef(false);
+  const pageWrapRef = useRef(null);
   const prevUrlRef = useRef(null);
 
   useEffect(() => {
@@ -119,20 +122,30 @@ export default function SignPdf() {
   };
 
   const endDraw = () => {
+    if (!drawingRef.current) return;
     drawingRef.current = false;
+    if (canvasRef.current) {
+      setDrawnSigUrl(canvasRef.current.toDataURL('image/png'));
+    }
   };
 
   const clearPad = () => {
     const c = canvasRef.current;
     if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    setDrawnSigUrl(null);
   };
 
-  const handlePageClick = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / rect.width));
-    const ny = Math.max(0.05, Math.min(0.95, (e.clientY - rect.top) / rect.height));
+  const moveSigToEvent = (e) => {
+    if (!pageWrapRef.current) return;
+    const rect = pageWrapRef.current.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const nx = Math.max(0.05, Math.min(0.95, (clientX - rect.left) / rect.width));
+    const ny = Math.max(0.05, Math.min(0.95, (clientY - rect.top) / rect.height));
     setPos({ x: nx, y: ny });
   };
+
+  const activeSigUrl = sigMode === 'upload' ? uploadedSigUrl : drawnSigUrl;
 
   const applySignature = async () => {
     if (!file || !pdfBytes) return;
@@ -249,11 +262,18 @@ export default function SignPdf() {
           </div>
 
           <p className="muted" style={{ fontSize: '12px', margin: '0 0 6px' }}>
-            Click anywhere on the PDF page below to place your signature manually.
+            Drag the signature box, or double-click / click anywhere on the PDF page to set its position.
           </p>
 
           <div
-            onClick={handlePageClick}
+            ref={pageWrapRef}
+            onClick={moveSigToEvent}
+            onDoubleClick={moveSigToEvent}
+            onMouseMove={(e) => { if (draggingSigRef.current) moveSigToEvent(e); }}
+            onMouseUp={() => { draggingSigRef.current = false; }}
+            onMouseLeave={() => { draggingSigRef.current = false; }}
+            onTouchMove={(e) => { if (draggingSigRef.current) moveSigToEvent(e); }}
+            onTouchEnd={() => { draggingSigRef.current = false; }}
             style={{
               position: 'relative',
               width: '100%',
@@ -263,22 +283,25 @@ export default function SignPdf() {
               cursor: 'crosshair',
               background: '#fff',
               marginBottom: '12px',
+              userSelect: 'none',
             }}
           >
             {pageImgUrl && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={pageImgUrl} alt={`Page ${pageIndex + 1}`} style={{ display: 'block', width: '100%', height: 'auto' }} />
+              <img src={pageImgUrl} alt={`Page ${pageIndex + 1}`} draggable={false} style={{ display: 'block', width: '100%', height: 'auto' }} />
             )}
             <div
+              onMouseDown={(e) => { e.stopPropagation(); draggingSigRef.current = true; }}
+              onTouchStart={(e) => { e.stopPropagation(); draggingSigRef.current = true; }}
               style={{
                 position: 'absolute',
                 left: `${pos.x * 100}%`,
                 top: `${pos.y * 100}%`,
                 width: `${(sigWidth / pageDims.width) * 100}%`,
-                height: '38px',
+                minHeight: '32px',
                 transform: 'translate(-50%, -50%)',
                 border: '2px dashed #1a73e8',
-                background: 'rgba(26,115,232,0.12)',
+                background: activeSigUrl ? 'transparent' : 'rgba(26,115,232,0.12)',
                 borderRadius: '4px',
                 display: 'flex',
                 alignItems: 'center',
@@ -286,10 +309,15 @@ export default function SignPdf() {
                 fontSize: '11px',
                 fontWeight: 600,
                 color: '#1a73e8',
-                pointerEvents: 'none',
+                cursor: 'move',
               }}
             >
-              Signature Here
+              {activeSigUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={activeSigUrl} alt="Signature preview" draggable={false} style={{ width: '100%', height: 'auto', display: 'block' }} />
+              ) : (
+                'Signature Here'
+              )}
             </div>
           </div>
         </>
