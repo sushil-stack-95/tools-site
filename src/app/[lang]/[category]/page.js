@@ -78,6 +78,7 @@ const TOOL_ICONS = {
   'qr-code-generator': '📱',
   'sign-pdf': '✍️',
   'remove-background': '🪄',
+  'excel-editor': '📊',
 };
 
 function formatSlug(slug) {

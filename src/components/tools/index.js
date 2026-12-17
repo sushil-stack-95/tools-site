@@ -32,6 +32,7 @@ export const TOOL_COMPONENTS = {
   'qr-code-generator': m(() => import('./QrCodeGenerator')),
   'sign-pdf': m(() => import('./SignPdf')),
   'remove-background': m(() => import('./RemoveBackground')),
+  'excel-editor': dynamic(() => import('./ExcelEditor'), { ssr: false, loading: () => <p className="muted">Loading Excel Editor...</p> }),
 };
 
 export default function ToolRenderer({ slug, dict, lang }) {

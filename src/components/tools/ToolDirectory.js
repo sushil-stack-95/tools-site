@@ -39,6 +39,7 @@ const TOOL_ICONS = {
   'qr-code-generator': '📱',
   'sign-pdf': '✍️',
   'remove-background': '🪄',
+  'excel-editor': '📊',
 };
 
 export default function ToolDirectory({ lang, dict, categories, tools, products = [] }) {

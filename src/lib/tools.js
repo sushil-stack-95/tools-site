@@ -507,6 +507,23 @@ export const TOOLS = [
     },
     keywords: ['transparent png', 'remove background', 'png background remover'],
   },
+  {
+    slug: 'excel-editor',
+    category: 'utility',
+    en: {
+      name: 'Excel & CSV Editor',
+      title: 'Free Online Excel & CSV Editor - Edit, Clean, Sort & Export XLSX',
+      description: 'Edit Excel (.xlsx) and CSV spreadsheets in your browser: remove duplicates, sort, find & replace, add totals, and export.',
+      faqs: [['Are my Excel files uploaded to a server?', 'No. All spreadsheet editing, cleaning, and exporting runs 100% locally in your browser.']],
+    },
+    hi: {
+      name: 'एक्सेल और CSV एडिटर',
+      title: 'मुफ़्त ऑनलाइन एक्सेल और CSV एडिटर - एडिट, क्लीन और एक्सपोर्ट करें',
+      description: 'अपने ब्राउज़र में Excel (.xlsx) और CSV फाइल एडिट करें: डुप्लिकेट हटाएं, सॉर्ट करें, फाइंड एंड रिप्लेस और टोटल जोड़ें।',
+      faqs: [['क्या मेरी एक्सेल फाइल सर्वर पर अपलोड होती है?', 'नहीं। सभी एडिटिंग और एक्सपोर्ट 100% आपके ब्राउज़र में लोकल होते हैं।']],
+    },
+    keywords: ['excel editor online', 'csv editor', 'edit xlsx online free'],
+  },
 ];
 
 export const getTool = (category, slug) => TOOLS.find((t) => t.category === category && t.slug === slug);

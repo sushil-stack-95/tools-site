@@ -122,6 +122,7 @@ export default async function ToolPage({ params }) {
     'qr-code-generator': '📱',
     'sign-pdf': '✍️',
     'remove-background': '🪄',
+    'excel-editor': '📊',
   };
   const related = toolsByCategory(category).filter((x) => x.slug !== slug);
   
