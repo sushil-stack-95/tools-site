@@ -13,8 +13,11 @@ export default function EditPdf({ dict }) {
   const [pageIndex, setPageIndex] = useState(0);
   const [pageImgUrl, setPageImgUrl] = useState(null);
   const [edits, setEdits] = useState({});
+  const [blockEdits, setBlockEdits] = useState([]);
   const [addedItems, setAddedItems] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
+  const [selectedIds, setSelectedIds] = useState([]);
+  const [multiMode, setMultiMode] = useState(false);
   const [addMode, setAddMode] = useState(false);
   const [findText, setFindText] = useState('');
   const [replaceText, setReplaceText] = useState('');
@@ -69,8 +72,11 @@ export default function EditPdf({ dict }) {
       setMeta(info);
       setPageIndex(0);
       setEdits({});
+      setBlockEdits([]);
       setAddedItems([]);
       setSelectedId(null);
+      setSelectedIds([]);
+      setMultiMode(false);
       setAddMode(info.quality === 'scanned');
     } catch (e) {
       setError(e.message || d.loadError || 'Could not open PDF. Make sure it is not password-protected.');
@@ -160,7 +166,39 @@ export default function EditPdf({ dict }) {
     if (!line) return false;
     const e = edits[id];
     return e.text !== line.text || e.colorHex !== line.colorHex || e.size !== Number(line.size.toFixed(1));
-  }).length + addedItems.filter((x) => x.text.trim()).length;
+  }).length + blockEdits.length + addedItems.filter((x) => x.text.trim()).length;
+
+  const activeBlock = selectedIds.length >= 2
+    ? blockEdits.find((b) => b.pageIndex === pageIndex && b.lineIds.join(',') === selectedIds.join(','))
+    : null;
+
+  const selectedLinesList = currentPage?.lines
+    ?.filter((l) => selectedIds.includes(l.id))
+    .sort((a, b) => a.origin[1] - b.origin[1]) || [];
+
+  const updateBlockEdit = (patch) => {
+    if (selectedLinesList.length < 2) return;
+    const sortedIds = selectedLinesList.map((l) => l.id);
+    const key = sortedIds.join(',');
+    const defaultText = selectedLinesList.map((l) => l.text).join(' ');
+    const first = selectedLinesList[0];
+
+    setBlockEdits((prev) => {
+      const idx = prev.findIndex((b) => b.pageIndex === pageIndex && b.lineIds.join(',') === key);
+      const base = idx >= 0 ? prev[idx] : {
+        pageIndex,
+        lineIds: sortedIds,
+        text: defaultText,
+        size: Number(first.size.toFixed(1)),
+        colorHex: first.colorHex,
+      };
+      const updated = { ...base, ...patch };
+      if (idx >= 0) {
+        return prev.map((b, i) => (i === idx ? updated : b));
+      }
+      return [...prev, updated];
+    });
+  };
 
   async function handleSave() {
     if (!pdfBytes || !meta) return;
@@ -168,7 +206,7 @@ export default function EditPdf({ dict }) {
     setError('');
     setStatus('');
     try {
-      const res = await applyEditsAndSave(pdfBytes, meta.pages, edits, addedItems, { scrubMetadata });
+      const res = await applyEditsAndSave(pdfBytes, meta.pages, edits, addedItems, { scrubMetadata, blockEdits });
       download(new Blob([res.bytes], { type: 'application/pdf' }), `edited-${fileName || 'document.pdf'}`);
       const verifyNote = res.verified
         ? (d.verifiedMsg || 'Old text permanently removed.')
@@ -203,10 +241,22 @@ export default function EditPdf({ dict }) {
               </span>
             </div>
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-              <button type="button" className={`tab-btn ${addMode ? 'active' : ''}`} onClick={() => setAddMode((v) => !v)}>
+              <button
+                type="button"
+                className={`tab-btn ${multiMode ? 'active' : ''}`}
+                onClick={() => {
+                  setMultiMode((v) => !v);
+                  setAddMode(false);
+                  setSelectedId(null);
+                  setSelectedIds([]);
+                }}
+              >
+                {multiMode ? '✓ Multi-Line ON' : '☰ Multi-Line Select'}
+              </button>
+              <button type="button" className={`tab-btn ${addMode ? 'active' : ''}`} onClick={() => { setAddMode((v) => !v); setMultiMode(false); }}>
                 {addMode ? (d.clickToPlace || 'Click Page to Place...') : (d.addText || '+ Add Text')}
               </button>
-              <button type="button" className="tab-btn" onClick={() => { setEdits({}); setAddedItems([]); setSelectedId(null); setStatus(''); }}>
+              <button type="button" className="tab-btn" onClick={() => { setEdits({}); setBlockEdits([]); setAddedItems([]); setSelectedId(null); setSelectedIds([]); setStatus(''); }}>
                 {d.resetAll || 'Reset All'}
               </button>
               <button type="button" className="btn" disabled={busy || editCount === 0} onClick={handleSave}>
@@ -236,8 +286,49 @@ export default function EditPdf({ dict }) {
             </button>
           </div>
 
+          {/* Multi-Line / Paragraph Block Editor */}
+          {selectedLinesList.length >= 2 && (
+            <div style={{ padding: '12px', marginBottom: '12px', borderRadius: '8px', background: 'var(--bg)', border: '1px solid var(--brand)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                <strong style={{ fontSize: '14px' }}>Edit {selectedLinesList.length} Selected Lines (Auto-Wrap)</strong>
+                <button type="button" className="tab-btn" onClick={() => setSelectedIds([])} style={{ padding: '4px 10px', fontSize: '12px' }}>
+                  Clear Selection
+                </button>
+              </div>
+              <textarea
+                rows={4}
+                value={activeBlock ? activeBlock.text : selectedLinesList.map((l) => l.text).join(' ')}
+                onChange={(e) => updateBlockEdit({ text: e.target.value })}
+                style={{ marginBottom: '8px' }}
+              />
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center', fontSize: '13px' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <span>{d.fontSize || 'Size'}:</span>
+                  <input
+                    type="number"
+                    step="0.5"
+                    min="5"
+                    max="72"
+                    value={activeBlock ? activeBlock.size : Number(selectedLinesList[0].size.toFixed(1))}
+                    onChange={(e) => updateBlockEdit({ size: Number(e.target.value) })}
+                    style={{ width: '72px', padding: '4px 8px' }}
+                  />
+                </label>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <span>{d.color || 'Color'}:</span>
+                  <input
+                    type="color"
+                    value={activeBlock ? activeBlock.colorHex : selectedLinesList[0].colorHex}
+                    onChange={(e) => updateBlockEdit({ colorHex: e.target.value })}
+                    style={{ width: '36px', height: '28px', padding: '1px' }}
+                  />
+                </label>
+              </div>
+            </div>
+          )}
+
           {/* Selected Line Inspector */}
-          {selectedLine && selectedEdit && (
+          {!multiMode && selectedIds.length < 2 && selectedLine && selectedEdit && (
             <div style={{ padding: '12px', marginBottom: '12px', borderRadius: '8px', background: 'var(--bg)', border: '1px solid var(--brand)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                 <strong style={{ fontSize: '14px' }}>{d.editingText || 'Edit Selected Text'}</strong>
@@ -381,8 +472,9 @@ export default function EditPdf({ dict }) {
 
             {currentPage.lines.map((line) => {
               const edit = edits[line.id];
-              const isModified = Boolean(edit && (edit.text !== line.text || edit.colorHex !== line.colorHex || edit.size !== Number(line.size.toFixed(1))));
-              const isSelected = selectedId === line.id;
+              const isInBlock = blockEdits.some((b) => b.pageIndex === pageIndex && b.lineIds.includes(line.id));
+              const isModified = isInBlock || Boolean(edit && (edit.text !== line.text || edit.colorHex !== line.colorHex || edit.size !== Number(line.size.toFixed(1))));
+              const isSelected = selectedId === line.id || selectedIds.includes(line.id);
               const leftPct = (line.bbox[0] / currentPage.width) * 100;
               const topPct = (line.bbox[1] / currentPage.height) * 100;
               const widthPct = ((line.bbox[2] - line.bbox[0]) / currentPage.width) * 100;
@@ -392,11 +484,19 @@ export default function EditPdf({ dict }) {
                 <button
                   key={line.id}
                   type="button"
-                  title={isModified ? `${line.text} → ${edit.text}` : line.text}
+                  title={isModified ? `${line.text} → ${edit?.text || '(block)'}` : line.text}
                   onClick={(e) => {
                     e.stopPropagation();
-                    setSelectedId(line.id);
                     setAddMode(false);
+                    if (multiMode || e.shiftKey) {
+                      setSelectedId(null);
+                      setSelectedIds((prev) =>
+                        prev.includes(line.id) ? prev.filter((x) => x !== line.id) : [...prev, line.id]
+                      );
+                    } else {
+                      setSelectedIds([]);
+                      setSelectedId(line.id);
+                    }
                   }}
                   style={{
                     position: 'absolute',

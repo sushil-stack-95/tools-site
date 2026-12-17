@@ -175,16 +175,19 @@ async function renderUnicodeTextPng(text, size, colorHex, isBold, isItalic) {
 }
 
 export async function applyEditsAndSave(originalBytes, pagesMeta, editsMap, addedItems, options = {}) {
-  const { scrubMetadata = true } = options;
+  const { scrubMetadata = true, blockEdits = [] } = options;
   const mupdf = await getMuPDF();
 
   // Step 1: True redaction in MuPDF (removes old glyphs, preserves background/images/lines)
   const mdoc = mupdf.Document.openDocument(originalBytes, 'application/pdf');
   const editedEntries = [];
+  const blockEntries = [];
+  const blockedLineIds = new Set(blockEdits.flatMap((b) => b.lineIds || []));
 
   for (const pageMeta of pagesMeta) {
     const pageEdits = pageMeta.lines
       .map((line) => {
+        if (blockedLineIds.has(line.id)) return null;
         const edit = editsMap[line.id];
         if (!edit || (edit.text === line.text && edit.colorHex === line.colorHex && edit.size === line.size)) {
           return null;
@@ -193,7 +196,9 @@ export async function applyEditsAndSave(originalBytes, pagesMeta, editsMap, adde
       })
       .filter(Boolean);
 
-    if (pageEdits.length === 0) continue;
+    const pageBlocks = blockEdits.filter((b) => b.pageIndex === pageMeta.pageIndex && b.lineIds?.length > 0);
+
+    if (pageEdits.length === 0 && pageBlocks.length === 0) continue;
 
     const mpage = mdoc.loadPage(pageMeta.pageIndex);
     for (const { line } of pageEdits) {
@@ -210,6 +215,29 @@ export async function applyEditsAndSave(originalBytes, pagesMeta, editsMap, adde
       }
       editedEntries.push({ pageMeta, line, edit: editsMap[line.id] });
     }
+
+    for (const blk of pageBlocks) {
+      const lines = blk.lineIds
+        .map((id) => pageMeta.lines.find((l) => l.id === id))
+        .filter(Boolean)
+        .sort((a, b) => a.origin[1] - b.origin[1]);
+      if (lines.length === 0) continue;
+      for (const line of lines) {
+        for (const ch of line.chars) {
+          if (!ch.c.trim()) continue;
+          const [x0, y0, x1, y1, x2, y2, x3, y3] = ch.quad;
+          const minX = Math.min(x0, x1, x2, x3);
+          const maxX = Math.max(x0, x1, x2, x3);
+          const minY = Math.min(y0, y1, y2, y3);
+          const maxY = Math.max(y0, y1, y2, y3);
+          const padY = Math.min(0.6, (maxY - minY) * 0.08);
+          const annot = mpage.createAnnotation('Redact');
+          annot.setRect([minX, minY + padY, maxX, maxY - padY]);
+        }
+      }
+      blockEntries.push({ pageMeta, lines, blk });
+    }
+
     // blackBoxes=false, imageMethod=0 (NONE), lineArtMethod=0 (NONE), textMethod=0 (REMOVE)
     mpage.applyRedactions(false, 0, 0, 0);
   }
@@ -283,6 +311,78 @@ export async function applyEditsAndSave(originalBytes, pagesMeta, editsMap, adde
     }
   }
 
+  // Draw multi-line / paragraph block edits with automatic word-wrap
+  for (const { pageMeta, lines, blk } of blockEntries) {
+    if (!blk.text || !blk.text.trim()) continue;
+    const page = pdfDoc.getPage(pageMeta.pageIndex);
+    const pageHeight = pageMeta.bounds[3] - pageMeta.bounds[1];
+    const first = lines[0];
+    const targetSize = Number(blk.size) || first.size;
+    const colorHex = blk.colorHex || first.colorHex;
+    const [r, g, b] = hexToRgb(colorHex);
+
+    const blockLeft = Math.min(...lines.map((l) => l.origin[0]));
+    const blockRight = Math.max(...lines.map((l) => l.bbox[2]));
+    const maxWidth = Math.max(80, blockRight - blockLeft);
+    const lineHeight = lines.length > 1
+      ? Math.max(targetSize * 1.15, lines[1].origin[1] - lines[0].origin[1])
+      : targetSize * 1.35;
+
+    const stdKey = pickStandardFont(first);
+    const font = await getFont(stdKey);
+
+    // Word-wrap paragraphs
+    const wrappedLines = [];
+    for (const para of blk.text.split(/\r?\n/)) {
+      const words = para.split(/\s+/).filter(Boolean);
+      if (words.length === 0) {
+        wrappedLines.push('');
+        continue;
+      }
+      let cur = words[0];
+      for (let wi = 1; wi < words.length; wi++) {
+        const candidate = `${cur} ${words[wi]}`;
+        const wPt = DEVANAGARI_RE.test(candidate)
+          ? candidate.length * targetSize * 0.55
+          : font.widthOfTextAtSize(candidate, targetSize);
+        if (wPt <= maxWidth) {
+          cur = candidate;
+        } else {
+          wrappedLines.push(cur);
+          cur = words[wi];
+        }
+      }
+      wrappedLines.push(cur);
+    }
+
+    for (let li = 0; li < wrappedLines.length; li++) {
+      const lineText = wrappedLines[li];
+      if (!lineText) continue;
+      const originY = first.origin[1] + li * lineHeight;
+      const pdfX = blockLeft + pageMeta.bounds[0];
+      const pdfY = pageHeight - originY + pageMeta.bounds[1];
+
+      if (DEVANAGARI_RE.test(lineText) || /[^\x20-\x7E\xA0-\xFF]/.test(lineText)) {
+        const rendered = await renderUnicodeTextPng(lineText, targetSize, colorHex, first.isBold, first.isItalic);
+        const pngImg = await pdfDoc.embedPng(rendered.pngBytes);
+        page.drawImage(pngImg, {
+          x: pdfX - rendered.offsetXPt,
+          y: pdfY - rendered.baselineFromBottomPt,
+          width: rendered.widthPt,
+          height: rendered.heightPt,
+        });
+      } else {
+        page.drawText(lineText, {
+          x: pdfX,
+          y: pdfY,
+          size: targetSize,
+          font,
+          color: rgb(r, g, b),
+        });
+      }
+    }
+  }
+
   for (const item of addedItems || []) {
     if (!item.coverBg && (!item.text || !item.text.trim())) continue;
     const pageMeta = pagesMeta[item.pageIndex];
@@ -348,7 +448,7 @@ export async function applyEditsAndSave(originalBytes, pagesMeta, editsMap, adde
 
   return {
     bytes: finalBytes,
-    editCount: editedEntries.length + (addedItems?.filter((x) => x.text.trim()).length || 0),
+    editCount: editedEntries.length + blockEntries.length + (addedItems?.filter((x) => x.text.trim()).length || 0),
     verified: oldTextRemaining === 0,
     oldTextRemaining,
     warnings,
