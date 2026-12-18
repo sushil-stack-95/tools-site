@@ -33,6 +33,7 @@ export const TOOL_COMPONENTS = {
   'sign-pdf': m(() => import('./SignPdf')),
   'remove-background': m(() => import('./RemoveBackground')),
   'excel-editor': dynamic(() => import('./ExcelEditor'), { ssr: false, loading: () => <p className="muted">Loading Excel Editor...</p> }),
+  'ocr-scanner': dynamic(() => import('./OcrScanner'), { ssr: false, loading: () => <p className="muted">Loading OCR Scanner...</p> }),
 };
 
 export default function ToolRenderer({ slug, dict, lang }) {

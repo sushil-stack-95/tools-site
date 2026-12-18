@@ -524,6 +524,23 @@ export const TOOLS = [
     },
     keywords: ['excel editor online', 'csv editor', 'edit xlsx online free'],
   },
+  {
+    slug: 'ocr-scanner',
+    category: 'image',
+    en: {
+      name: 'Image to Text (OCR)',
+      title: 'Image to Text Converter (OCR) - Extract English & Hindi Text Free',
+      description: 'Extract editable English and Hindi text from screenshots, photos, and scanned documents in your browser.',
+      faqs: [['Are my images uploaded to a server?', 'No. OCR runs 100% locally in your browser using Tesseract WebAssembly.']],
+    },
+    hi: {
+      name: 'इमेज से टेक्स्ट (OCR)',
+      title: 'इमेज से टेक्स्ट कन्वर्टर (OCR) - फोटो और स्क्रीनशॉट से टेक्स्ट निकालें',
+      description: 'अपने ब्राउज़र में किसी भी फोटो, स्क्रीनशॉट या स्कैन किए गए दस्तावेज़ से अंग्रेजी और हिंदी टेक्स्ट निकालें।',
+      faqs: [['क्या मेरी फोटो सर्वर पर अपलोड होती है?', 'नहीं। OCR 100% आपके ब्राउज़र में लोकल चलता है।']],
+    },
+    keywords: ['image to text', 'ocr online', 'hindi ocr', 'extract text from image'],
+  },
 ];
 
 export const getTool = (category, slug) => TOOLS.find((t) => t.category === category && t.slug === slug);

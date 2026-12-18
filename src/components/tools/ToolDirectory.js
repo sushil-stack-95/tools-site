@@ -40,6 +40,7 @@ const TOOL_ICONS = {
   'sign-pdf': '✍️',
   'remove-background': '🪄',
   'excel-editor': '📊',
+  'ocr-scanner': '🔍',
 };
 
 export default function ToolDirectory({ lang, dict, categories, tools, products = [] }) {

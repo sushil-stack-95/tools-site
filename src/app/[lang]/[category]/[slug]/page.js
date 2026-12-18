@@ -123,6 +123,7 @@ export default async function ToolPage({ params }) {
     'sign-pdf': '✍️',
     'remove-background': '🪄',
     'excel-editor': '📊',
+    'ocr-scanner': '🔍',
   };
   const related = toolsByCategory(category).filter((x) => x.slug !== slug);
   

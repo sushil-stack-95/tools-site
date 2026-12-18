@@ -79,6 +79,7 @@ const TOOL_ICONS = {
   'sign-pdf': '✍️',
   'remove-background': '🪄',
   'excel-editor': '📊',
+  'ocr-scanner': '🔍',
 };
 
 function formatSlug(slug) {
