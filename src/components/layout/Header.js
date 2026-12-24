@@ -50,6 +50,13 @@ export default function Header({ lang }) {
               </Link>
             );
           })}
+          <Link
+            href={`/${lang}/guides`}
+            className={pathname.startsWith(`/${lang}/guides`) ? 'active' : ''}
+            onClick={() => setMenuOpen(false)}
+          >
+            {lang === 'hi' ? 'गाइड्स' : 'Guides'}
+          </Link>
         </nav>
       </div>
     </header>

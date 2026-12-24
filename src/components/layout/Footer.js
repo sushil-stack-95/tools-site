@@ -11,6 +11,7 @@ export default function Footer({ lang }) {
     <footer className="site">
       <div className="container">
         <div className="footer-links">
+          <Link href={`/${lang}/guides`}>{lang === 'hi' ? 'PDF गाइड्स' : 'PDF Guides'}</Link>
           <Link href={`/${lang}/about`}>{dict.footer.about}</Link>
           <Link href={`/${lang}/contact`}>{dict.footer.contact}</Link>
           <Link href={`/${lang}/privacy-policy`}>{dict.footer.privacy}</Link>
