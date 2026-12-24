@@ -1,5 +1,7 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { PARTICLE_BUNDLES } from '@/lib/particleBundles';
 
 const PRESETS = [
   { id: 'earth', name: 'Particle Earth 3D', bg: '#050814', colors: ['#38bdf8', '#34d399', '#60a5fa'] },
@@ -214,7 +216,7 @@ export default function ParticleStudio({ lang }) {
       <section style={{ marginTop: '32px' }}>
         <h2>{lang === 'hi' ? 'कोड और वॉलपेपर बंडल पैकेज' : 'Source Code & Wallpaper Bundles'}</h2>
         <div className="grid">
-          {TIERS.map((t) => (
+          {PARTICLE_BUNDLES.map((t) => (
             <div key={t.id} className="card tool-card" style={{ justifyContent: 'space-between' }}>
               <div>
                 <div className="card-top" style={{ marginBottom: '8px' }}>
@@ -224,13 +226,13 @@ export default function ParticleStudio({ lang }) {
                 <strong className="card-title" style={{ display: 'block', marginBottom: '6px' }}>{t.name}</strong>
                 <p className="card-desc">{t.desc}</p>
               </div>
-              <a
-                href={`/${lang}/contact`}
+              <Link
+                href={`/${lang}/particles/${t.id}`}
                 className="btn"
                 style={{ marginTop: '12px', textAlign: 'center', display: 'block' }}
               >
-                {lang === 'hi' ? `पैकेज लें (₹${t.price}) →` : `Get Bundle (₹${t.price}) →`}
-              </a>
+                {lang === 'hi' ? `डेमो देखें & खरीदें (₹${t.price}) →` : `View Demo & Buy (₹${t.price}) →`}
+              </Link>
             </div>
           ))}
         </div>
