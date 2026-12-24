@@ -1,0 +1,240 @@
+'use client';
+import { useState, useEffect, useRef } from 'react';
+
+const PRESETS = [
+  { id: 'earth', name: 'Particle Earth 3D', bg: '#050814', colors: ['#38bdf8', '#34d399', '#60a5fa'] },
+  { id: 'saturn', name: 'Saturn Ringed Planet', bg: '#0b0a10', colors: ['#fbbf24', '#f59e0b', '#fde68a'] },
+  { id: 'galaxy', name: 'Spiral Milky Way', bg: '#05030a', colors: ['#a78bfa', '#60a5fa', '#ffffff'] },
+  { id: 'torus', name: '3D Torus Knot', bg: '#070b14', colors: ['#f43f5e', '#fb7185', '#38bdf8'] },
+  { id: 'dna', name: '3D DNA Double Helix', bg: '#040d12', colors: ['#2dd4bf', '#38bdf8', '#a78bfa'] },
+  { id: 'fireflies', name: 'Neon Fireflies', bg: '#060908', colors: ['#a3e635', '#4ade80', '#facc15'] },
+];
+
+const TIERS = [
+  { id: 'mini', name: 'Mini Starter Pack', price: 299, usd: '$5', desc: 'Top 5 Presets + Vanilla JS source code' },
+  { id: 'pro', name: 'Pro Developer Pack', price: 999, usd: '$19', desc: '20 Presets + React / Next.js wrappers + 4K Wallpapers' },
+  { id: 'mega', name: 'Mega Bundle (All 50+)', price: 1999, usd: '$39', desc: 'All 50+ 3D Designs + Windows Lively Wallpaper + 100+ 4K PNGs' },
+  { id: 'agency', name: 'Commercial Agency', price: 4999, usd: '$89', desc: 'Full commercial & white-label client rights + lifetime updates' },
+];
+
+function generateParticles(presetId, count) {
+  const pts = [];
+  for (let i = 0; i < count; i++) {
+    let x = 0, y = 0, z = 0;
+    if (presetId === 'earth') {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const r = 135;
+      x = r * Math.sin(phi) * Math.cos(theta);
+      y = r * Math.cos(phi);
+      z = r * Math.sin(phi) * Math.sin(theta);
+    } else if (presetId === 'saturn') {
+      if (i < count * 0.45) {
+        const phi = Math.acos(1 - 2 * Math.random());
+        const theta = Math.random() * Math.PI * 2;
+        const r = 75;
+        x = r * Math.sin(phi) * Math.cos(theta);
+        y = r * 0.85 * Math.cos(phi);
+        z = r * Math.sin(phi) * Math.sin(theta);
+      } else {
+        const ang = Math.random() * Math.PI * 2;
+        const r = 105 + Math.random() * 80;
+        x = r * Math.cos(ang);
+        y = (Math.random() - 0.5) * 6;
+        z = r * Math.sin(ang);
+      }
+    } else if (presetId === 'galaxy') {
+      const arm = i % 3;
+      const t = (i / count) * 4.5;
+      const ang = t * 2.2 + (arm * Math.PI * 2) / 3;
+      const r = 12 + t * 38 + (Math.random() - 0.5) * 18;
+      x = r * Math.cos(ang);
+      y = (Math.random() - 0.5) * (24 / (1 + t * 0.4));
+      z = r * Math.sin(ang);
+    } else if (presetId === 'torus') {
+      const u = Math.random() * Math.PI * 2;
+      const v = Math.random() * Math.PI * 2;
+      const R = 105, r = 42;
+      x = (R + r * Math.cos(v)) * Math.cos(u);
+      y = (R + r * Math.cos(v)) * Math.sin(u);
+      z = r * Math.sin(v);
+    } else if (presetId === 'dna') {
+      const t = (i / count) * Math.PI * 6 - Math.PI * 3;
+      const strand = i % 2 === 0 ? 1 : -1;
+      x = Math.cos(t) * 65 * strand;
+      y = t * 26;
+      z = Math.sin(t) * 65 * strand;
+    } else {
+      x = (Math.random() - 0.5) * 320;
+      y = (Math.random() - 0.5) * 220;
+      z = (Math.random() - 0.5) * 220;
+    }
+    pts.push({ x, y, z, size: 1.3 + Math.random() * 1.8, colorIdx: i % 3 });
+  }
+  return pts;
+}
+
+export default function ParticleStudio({ lang }) {
+  const [presetId, setPresetId] = useState('earth');
+  const [speed, setSpeed] = useState(1);
+  const [count, setCount] = useState(900);
+  const canvasRef = useRef(null);
+  const pointerRef = useRef({ x: 0, y: 0, active: false });
+
+  const preset = PRESETS.find((p) => p.id === presetId) || PRESETS[0];
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let animId = 0;
+    const pts = generateParticles(presetId, count);
+    let angleY = 0;
+    let angleX = 0.25;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth || 720;
+      const h = canvas.clientHeight || 420;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+
+    const draw = () => {
+      const w = canvas.clientWidth || 720;
+      const h = canvas.clientHeight || 420;
+      ctx.fillStyle = preset.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      angleY += 0.008 * speed + (pointerRef.current.active ? pointerRef.current.x * 0.0001 : 0);
+      const targetX = pointerRef.current.active ? pointerRef.current.y * 0.002 : 0.25;
+      angleX += (targetX - angleX) * 0.05;
+
+      const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
+      const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
+      const fov = 340;
+      const cx = w / 2, cy = h / 2;
+
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        const x1 = p.x * cosY - p.z * sinY;
+        const z1 = p.z * cosY + p.x * sinY;
+        const y2 = p.y * cosX - z1 * sinX;
+        const z2 = z1 * cosX + p.y * sinX;
+        const scale = fov / (fov + z2 + 120);
+        if (scale <= 0) continue;
+        const sx = x1 * scale + cx;
+        const sy = y2 * scale + cy;
+
+        ctx.fillStyle = preset.colors[p.colorIdx];
+        ctx.globalAlpha = Math.max(0.2, Math.min(1, scale * 0.95));
+        ctx.beginPath();
+        ctx.arc(sx, sy, p.size * scale, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      animId = requestAnimationFrame(draw);
+    };
+
+    animId = requestAnimationFrame(draw);
+    window.addEventListener('resize', resize);
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', resize);
+    };
+  }, [presetId, speed, count, preset]);
+
+  const downloadWallpaper = () => {
+    const c = canvasRef.current;
+    if (!c) return;
+    c.toBlob((blob) => {
+      if (!blob) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `tooldesk-${presetId}-wallpaper.png`;
+      a.click();
+    }, 'image/png');
+  };
+
+  return (
+    <>
+      <section className="hero">
+        <span className="hero-badge">
+          {lang === 'hi' ? '50+ इंटरैक्टिव 3D पार्टिकल डिज़ाइन' : '50+ Interactive 3D Particle Designs'}
+        </span>
+        <h1>{lang === 'hi' ? '3D पार्टिकल स्टूडियो और लाइव वॉलपेपर' : '3D Particle Studio & Live Wallpapers'}</h1>
+        <p className="hero-subtitle">
+          {lang === 'hi'
+            ? 'माउस या टच से 3D मॉडल घुमाएं, स्पीड बदलें और तुरंत 4K PNG वॉलपेपर डाउनलोड करें।'
+            : 'Interact with live 3D particle topologies, customize speed & density, and export crisp PNG wallpapers.'}
+        </p>
+      </section>
+
+      <div className="tool" style={{ maxWidth: '100%' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
+          {PRESETS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              className={`tab-btn ${presetId === p.id ? 'active' : ''}`}
+              onClick={() => setPresetId(p.id)}
+            >
+              {p.name}
+            </button>
+          ))}
+        </div>
+
+        <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '12px' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px' }}>
+            <span>Speed: {speed}x</span>
+            <input type="range" min="0.2" max="3" step="0.2" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} style={{ width: '110px' }} />
+          </label>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px' }}>
+            <span>Particles: {count}</span>
+            <input type="range" min="300" max="1800" step="150" value={count} onChange={(e) => setCount(Number(e.target.value))} style={{ width: '120px' }} />
+          </label>
+          <button type="button" className="btn" onClick={downloadWallpaper}>
+            📸 Download PNG Wallpaper
+          </button>
+        </div>
+
+        <canvas
+          ref={canvasRef}
+          onMouseMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            pointerRef.current = { x: e.clientX - r.left - r.width / 2, y: e.clientY - r.top - r.height / 2, active: true };
+          }}
+          onMouseLeave={() => { pointerRef.current.active = false; }}
+          style={{ width: '100%', height: '420px', borderRadius: '12px', display: 'block', cursor: 'grab' }}
+        />
+      </div>
+
+      <section style={{ marginTop: '32px' }}>
+        <h2>{lang === 'hi' ? 'कोड और वॉलपेपर बंडल पैकेज' : 'Source Code & Wallpaper Bundles'}</h2>
+        <div className="grid">
+          {TIERS.map((t) => (
+            <div key={t.id} className="card tool-card" style={{ justifyContent: 'space-between' }}>
+              <div>
+                <div className="card-top" style={{ marginBottom: '8px' }}>
+                  <span className="card-icon" aria-hidden="true">✨</span>
+                  <span className="card-cat" style={{ fontWeight: 700, color: 'var(--brand)' }}>₹{t.price} ({t.usd})</span>
+                </div>
+                <strong className="card-title" style={{ display: 'block', marginBottom: '6px' }}>{t.name}</strong>
+                <p className="card-desc">{t.desc}</p>
+              </div>
+              <a
+                href={`/${lang}/contact`}
+                className="btn"
+                style={{ marginTop: '12px', textAlign: 'center', display: 'block' }}
+              >
+                {lang === 'hi' ? `पैकेज लें (₹${t.price}) →` : `Get Bundle (₹${t.price}) →`}
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}

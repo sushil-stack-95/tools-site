@@ -26,12 +26,12 @@ export default function AdminGuidesPage() {
   const [newTx, setNewTx] = useState({ guideId: 'ig-1', amount: 29, date: '' });
 
   useEffect(() => {
-    const today = new Date().toISOString().slice(0, 10);
-    setTodayStr(today);
-    setNewTx((prev) => ({ ...prev, date: prev.date || today }));
     fetch('/api/guides-config')
       .then((r) => r.json())
       .then((data) => {
+        const today = new Date().toISOString().slice(0, 10);
+        setTodayStr(today);
+        setNewTx((prev) => ({ ...prev, date: prev.date || today }));
         setActiveOffer(data.activeOffer || 'christmas');
         setOffers(data.offers || []);
         setGuides(data.guides || []);

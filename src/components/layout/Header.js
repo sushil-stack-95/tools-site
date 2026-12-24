@@ -57,6 +57,13 @@ export default function Header({ lang }) {
           >
             {lang === 'hi' ? 'गाइड्स' : 'Guides'}
           </Link>
+          <Link
+            href={`/${lang}/particles`}
+            className={pathname.startsWith(`/${lang}/particles`) ? 'active' : ''}
+            onClick={() => setMenuOpen(false)}
+          >
+            {lang === 'hi' ? '3D स्टूडियो' : '3D Studio'}
+          </Link>
         </nav>
       </div>
     </header>
