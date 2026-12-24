@@ -73,7 +73,7 @@ export async function GET() {
 export async function POST(request) {
   try {
     const body = await request.json();
-    const expected = process.env.ADMIN_PASSWORD || 'tooldesk-admin';
+    const expected = process.env.ADMIN_PASSWORD || 'Sushil@123';
     if (!body?.password || body.password !== expected) {
       return NextResponse.json({ error: 'Invalid admin password' }, { status: 401 });
     }
