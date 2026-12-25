@@ -19,7 +19,7 @@ export const PARTICLE_BUNDLES = [
     price: 999,
     usd: '$19',
     desc: '20 Presets + React / Next.js wrappers + 4K Wallpapers',
-    presets: ['earth', 'saturn', 'galaxy', 'torus', 'dna', 'fireflies'],
+    presets: ['earth', 'saturn', 'galaxy', 'torus', 'dna', 'fireflies', 'blackhole', 'lorenz', 'wave', 'heart', 'cube', 'vortex'],
     features: [
       '20 Interactive 3D Presets (Space, Geometric, DNA, Nature)',
       'Ready-to-use React & Next.js components',
@@ -33,7 +33,7 @@ export const PARTICLE_BUNDLES = [
     price: 1999,
     usd: '$39',
     desc: 'All 50+ 3D Designs + Windows Lively Wallpaper + 100+ 4K PNGs',
-    presets: ['earth', 'saturn', 'galaxy', 'torus', 'dna', 'fireflies'],
+    presets: ['earth', 'saturn', 'galaxy', 'torus', 'dna', 'fireflies', 'blackhole', 'lorenz', 'wave', 'heart', 'cube', 'vortex'],
     features: [
       'All 50+ Interactive 3D Particle Designs',
       'Windows Lively Wallpaper & Wallpaper Engine installers',
@@ -47,7 +47,7 @@ export const PARTICLE_BUNDLES = [
     price: 4999,
     usd: '$89',
     desc: 'Full commercial & white-label client rights + lifetime updates',
-    presets: ['earth', 'saturn', 'galaxy', 'torus', 'dna', 'fireflies'],
+    presets: ['earth', 'saturn', 'galaxy', 'torus', 'dna', 'fireflies', 'blackhole', 'lorenz', 'wave', 'heart', 'cube', 'vortex'],
     features: [
       'Everything in Mega Bundle (All 50+ 3D Designs)',
       'Unlimited commercial & white-label client distribution',

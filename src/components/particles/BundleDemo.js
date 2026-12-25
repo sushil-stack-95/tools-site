@@ -9,6 +9,12 @@ const PRESET_META = {
   torus: { name: '3D Torus Knot', bg: '#070b14', colors: ['#f43f5e', '#fb7185', '#38bdf8'] },
   dna: { name: '3D DNA Double Helix', bg: '#040d12', colors: ['#2dd4bf', '#38bdf8', '#a78bfa'] },
   fireflies: { name: 'Neon Fireflies', bg: '#060908', colors: ['#a3e635', '#4ade80', '#facc15'] },
+  blackhole: { name: 'Black Hole Disk', bg: '#030305', colors: ['#f97316', '#facc15', '#ef4444'] },
+  lorenz: { name: 'Lorenz Attractor', bg: '#05060f', colors: ['#38bdf8', '#818cf8', '#e879f9'] },
+  wave: { name: '3D Ocean Wave', bg: '#030b16', colors: ['#06b6d4', '#3b82f6', '#bae6fd'] },
+  heart: { name: '3D Neon Heart', bg: '#0f040a', colors: ['#f43f5e', '#ec4899', '#fda4af'] },
+  cube: { name: '3D Matrix Cube', bg: '#020a05', colors: ['#22c55e', '#4ade80', '#86efac'] },
+  vortex: { name: 'Cyberpunk Vortex', bg: '#090314', colors: ['#c084fc', '#22d3ee', '#f472b6'] },
 };
 
 function generatePts(presetId, count) {
@@ -58,6 +64,41 @@ function generatePts(presetId, count) {
       x = Math.cos(t) * 65 * strand;
       y = t * 26;
       z = Math.sin(t) * 65 * strand;
+    } else if (presetId === 'blackhole') {
+      const ang = Math.random() * Math.PI * 2;
+      const r = 45 + Math.pow(Math.random(), 1.6) * 145;
+      x = r * Math.cos(ang);
+      y = (Math.random() - 0.5) * (18 / (1 + (r - 45) * 0.04));
+      z = r * Math.sin(ang);
+    } else if (presetId === 'lorenz') {
+      const t = (i / count) * 28;
+      x = Math.sin(t * 1.1) * 95 + Math.cos(t * 2.3) * 35;
+      y = Math.cos(t * 0.9) * 85;
+      z = Math.sin(t * 1.7) * 75;
+    } else if (presetId === 'wave') {
+      const side = Math.ceil(Math.sqrt(count));
+      const gx = (i % side) - side / 2;
+      const gz = Math.floor(i / side) - side / 2;
+      x = gx * 12;
+      z = gz * 12;
+      y = Math.sin(gx * 0.35) * 26 + Math.cos(gz * 0.35) * 22;
+    } else if (presetId === 'heart') {
+      const t = (i / count) * Math.PI * 2;
+      const layer = (Math.random() - 0.5) * 36;
+      x = 9 * 16 * Math.pow(Math.sin(t), 3) * 0.85;
+      y = -9 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.85;
+      z = layer;
+    } else if (presetId === 'cube') {
+      x = (Math.random() - 0.5) * 180;
+      y = (Math.random() - 0.5) * 180;
+      z = (Math.random() - 0.5) * 180;
+    } else if (presetId === 'vortex') {
+      const t = i / count;
+      const ang = t * Math.PI * 16;
+      const r = 25 + t * 130;
+      x = r * Math.cos(ang);
+      z = r * Math.sin(ang);
+      y = (t - 0.5) * 220;
     } else {
       x = (Math.random() - 0.5) * 320;
       y = (Math.random() - 0.5) * 220;
