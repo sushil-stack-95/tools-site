@@ -36,6 +36,7 @@ export default function RootLayout({ children }) {
     <html className={`${notoDevanagari.variable} ${outfit.variable} ${dmSans.variable}`} lang="en">
       <head>
         {ads && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads}`} crossOrigin="anonymous" />}
+        <script src="https://checkout.razorpay.com/v1/checkout.js" defer />
         {ga && (
           <>
             <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} />

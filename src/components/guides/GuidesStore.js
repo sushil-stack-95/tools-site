@@ -206,7 +206,7 @@ export default function GuidesStore({ lang, categories, guides: initialGuides })
               className="btn"
               style={{ width: '100%' }}
               onClick={() => {
-                const rzpKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+                const rzpKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_live_U8PsfQBLPdpKI1';
                 if (rzpKey && typeof window !== 'undefined' && window.Razorpay) {
                   const rzp = new window.Razorpay({
                     key: rzpKey,
