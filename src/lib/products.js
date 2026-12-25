@@ -17,7 +17,7 @@ export const OUR_PRODUCTS = [
     id: 'falcon-vpn',
     icon: '🦅',
     tag: 'Security / VPN',
-    url: 'http://2.29.187.137:8080/',
+    url: 'https://falcon.vpn.sushilkumar.tech/',
     en: {
       name: 'Falcon VPN',
       description: 'Fast, private, and encrypted VPN for secure browsing and unrestricted internet access.',
