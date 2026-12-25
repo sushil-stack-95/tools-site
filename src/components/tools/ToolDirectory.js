@@ -54,7 +54,8 @@ export default function ToolDirectory({ lang, dict, categories, tools, products 
       if (!q) return true;
       const name = (t[lang]?.name || t.en?.name || t.slug).toLowerCase();
       const desc = (t[lang]?.description || t.en?.description || '').toLowerCase();
-      return name.includes(q) || desc.includes(q) || t.slug.includes(q);
+      const kw = (t.keywords || []).join(' ').toLowerCase();
+      return name.includes(q) || desc.includes(q) || t.slug.includes(q) || kw.includes(q);
     });
   }, [tools, lang, query, activeCategory]);
 

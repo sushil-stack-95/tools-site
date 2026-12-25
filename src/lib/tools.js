@@ -34,7 +34,7 @@ export const TOOLS = [
       description: 'अपने लोन की मासिक EMI, कुल ब्याज और कुल भुगतान तुरंत कैलकुलेट करें।',
       faqs: [['EMI कैसे कैलकुलेट होती है?', 'EMI = P × r × (1+r)^n / ((1+r)^n - 1), जहाँ P लोन राशि, r मासिक ब्याज दर और n महीनों की संख्या है।']],
     },
-    keywords: ['emi calculator', 'home loan emi calculator', 'loan emi calculator'],
+    keywords: ['emi calculator', 'home loan emi calculator', 'loan emi calculator', 'emi kaise nikale', 'loan kist'],
   },
   {
     slug: 'sip-calculator',
@@ -51,7 +51,7 @@ export const TOOLS = [
       description: 'मासिक SIP निवेश से भविष्य की वैल्यू और अनुमानित रिटर्न कैलकुलेट करें।',
       faqs: [['SIP क्या है?', 'सिस्टमैटिक इन्वेस्टमेंट प्लान (SIP) में आप हर महीने म्यूचुअल फंड में एक निश्चित राशि निवेश करते हैं।']],
     },
-    keywords: ['sip calculator', 'mutual fund sip calculator'],
+    keywords: ['sip calculator', 'mutual fund sip calculator', 'sip return kaise nikale', 'monthly sip'],
   },
   {
     slug: 'gst-calculator',
@@ -68,7 +68,7 @@ export const TOOLS = [
       description: 'किसी भी राशि में CGST/SGST विवरण के साथ GST जोड़ें या हटाएं।',
       faqs: [['GST कैसे निकाला जाता है?', 'GST जोड़ने के लिए: राशि × दर / 100। GST हटाने के लिए: राशि × दर / (100 + दर)।']],
     },
-    keywords: ['gst calculator', 'gst calculator india'],
+    keywords: ['gst calculator', 'gst calculator india', 'gst kaise nikale', 'cgst sgst'],
   },
   {
     slug: 'income-tax-calculator',
@@ -85,7 +85,7 @@ export const TOOLS = [
       description: 'न्यू टैक्स रिजीम के अनुसार अपना इनकम टैक्स कैलकुलेट करें।',
       faqs: [['स्टैंडर्ड डिडक्शन कितना है?', 'न्यू टैक्स रिजीम में वेतनभोगी कर्मचारियों के लिए ₹75,000 का स्टैंडर्ड डिडक्शन मिलता है।']],
     },
-    keywords: ['income tax calculator', 'new regime tax calculator'],
+    keywords: ['income tax calculator', 'new regime tax calculator', 'tax kaise nikale', 'income tax slab'],
   },
   {
     slug: 'fd-calculator',
@@ -102,7 +102,7 @@ export const TOOLS = [
       description: 'अपनी फिक्स्ड डिपॉजिट (FD) की मैच्योरिटी राशि और कुल ब्याज कैलकुलेट करें।',
       faqs: [['क्या FD पर ब्याज कंपाउंड होता है?', 'अधिकांश बैंक फिक्स्ड डिपॉजिट पर तिमाही (quarterly) कंपाउंडिंग का उपयोग करते हैं।']],
     },
-    keywords: ['fd calculator', 'fixed deposit interest calculator'],
+    keywords: ['fd calculator', 'fixed deposit interest calculator', 'fd ka byaj kaise nikale', 'fd maturity'],
   },
   {
     slug: 'ppf-calculator',
@@ -119,7 +119,7 @@ export const TOOLS = [
       description: 'वार्षिक PPF जमा पर अपनी मैच्योरिटी राशि कैलकुलेट करें।',
       faqs: [['PPF का लॉक-इन पीरियड कितना है?', 'PPF का लॉक-इन पीरियड 15 साल का होता है।']],
     },
-    keywords: ['ppf calculator', 'ppf maturity calculator'],
+    keywords: ['ppf calculator', 'ppf maturity calculator', 'ppf me kitna milega', 'ppf byaj'],
   },
 
   // ---- Image
@@ -138,7 +138,7 @@ export const TOOLS = [
       description: 'अपने ब्राउज़र में ही इमेज को मनचाहे KB साइज़ तक कंप्रेस करें।',
       faqs: [['क्या मेरी इमेज सर्वर पर अपलोड होती है?', 'नहीं। इमेज कंप्रेशन 100% आपके ब्राउज़र में ही होता है।']],
     },
-    keywords: ['image compressor', 'compress image to kb'],
+    keywords: ['image compressor', 'compress image to kb', 'photo ka size kam kaise kare', '20kb 50kb photo'],
   },
   {
     slug: 'image-resizer',
@@ -155,7 +155,7 @@ export const TOOLS = [
       description: 'आस्पेक्ट रेशियो लॉक के साथ इमेज की चौड़ाई और ऊंचाई पिक्सल में बदलें।',
       faqs: [['क्या यह आस्पेक्ट रेशियो बनाए रखता है?', 'हाँ, आप इमेज को खिंचने से बचाने के लिए आस्पेक्ट रेशियो लॉक कर सकते हैं।']],
     },
-    keywords: ['image resizer', 'resize image pixels'],
+    keywords: ['image resizer', 'resize image pixels', 'photo resize kaise kare', 'ssc upsc photo size'],
   },
   {
     slug: 'jpg-to-png',
@@ -172,7 +172,7 @@ export const TOOLS = [
       description: 'JPG, PNG और WebP इमेज को एक फॉर्मेट से दूसरे फॉर्मेट में बदलें।',
       faqs: [['कौन से फॉर्मेट सपोर्टेड हैं?', 'आपके ब्राउज़र में JPG, PNG और WebP फॉर्मेट सपोर्टेड हैं।']],
     },
-    keywords: ['jpg to png', 'png to jpg', 'image converter'],
+    keywords: ['jpg to png', 'png to jpg', 'image converter', 'photo format kaise badle'],
   },
   {
     slug: 'image-to-pdf',
@@ -189,7 +189,7 @@ export const TOOLS = [
       description: 'एक या अधिक इमेज को एक ही PDF डॉक्यूमेंट में बदलें।',
       faqs: [['क्या मैं कई इमेज जोड़ सकता हूँ?', 'हाँ, एक से अधिक इमेज चुनें और वे एक PDF में जुड़ जाएंगी।']],
     },
-    keywords: ['image to pdf', 'jpg to pdf'],
+    keywords: ['image to pdf', 'jpg to pdf', 'photo se pdf kaise banaye'],
   },
 
   // ---- PDF
@@ -208,7 +208,7 @@ export const TOOLS = [
       description: 'कई PDF फाइलों को एक ही PDF डॉक्यूमेंट में जोड़ें।',
       faqs: [['क्या फाइलों की कोई सीमा है?', 'सब कुछ आपके ब्राउज़र में चलता है, इसलिए यह केवल आपके डिवाइस की मेमोरी पर निर्भर करता है।']],
     },
-    keywords: ['merge pdf', 'combine pdf'],
+    keywords: ['merge pdf', 'combine pdf', 'do pdf ko ek kaise kare', 'pdf jode'],
   },
   {
     slug: 'split-pdf',
@@ -225,7 +225,7 @@ export const TOOLS = [
       description: 'किसी PDF फाइल से चुनिंदा पेज या पेज रेंज निकालें।',
       faqs: [['पेज नंबर कैसे दर्ज करें?', '1-3, 5, 7-9 जैसे पेज नंबर या रेंज दर्ज करें।']],
     },
-    keywords: ['split pdf', 'extract pdf pages'],
+    keywords: ['split pdf', 'extract pdf pages', 'pdf se page kaise nikale', 'pdf alag kare'],
   },
   {
     slug: 'compress-pdf',
@@ -242,7 +242,7 @@ export const TOOLS = [
       description: 'सीधे अपने ब्राउज़र में PDF फाइल का साइज़ कम करें।',
       faqs: [['ब्राउज़र में PDF कंप्रेशन कैसे काम करता है?', 'यह अनावश्यक मेटाडेटा हटाकर फाइल को लोकल रूप से ऑप्टिमाइज़ करता है।']],
     },
-    keywords: ['compress pdf', 'reduce pdf size'],
+    keywords: ['compress pdf', 'reduce pdf size', 'pdf ka size kam kaise kare', '100kb 200kb pdf'],
   },
   {
     slug: 'edit-pdf',
@@ -265,7 +265,7 @@ export const TOOLS = [
         ['क्या मैं हिंदी और अंग्रेजी दोनों में एडिट कर सकता हूँ?', 'हाँ। आपके ब्राउज़र में अंग्रेजी और हिंदी (देवनागरी) दोनों सपोर्टेड हैं।'],
       ],
     },
-    keywords: ['edit pdf', 'edit pdf text', 'pdf editor online free', 'change text in pdf'],
+    keywords: ['edit pdf', 'edit pdf text', 'pdf editor online free', 'change text in pdf', 'pdf edit kaise kare'],
   },
 
   // ---- Utility
@@ -284,7 +284,7 @@ export const TOOLS = [
       description: 'अपनी जन्म तिथि से साल, महीने और दिनों में सटीक उम्र निकालें।',
       faqs: [['सटीक उम्र कैसे निकाली जाती है?', 'यह आपकी जन्म तिथि और आज की तारीख के बीच का सटीक अंतर साल, महीने और दिनों में दिखाता है।']],
     },
-    keywords: ['age calculator', 'date of birth calculator'],
+    keywords: ['age calculator', 'date of birth calculator', 'umra kaise nikale', 'age kaise nikale'],
   },
   {
     slug: 'percentage-calculator',
@@ -301,7 +301,7 @@ export const TOOLS = [
       description: 'X का Y% कितना होता है या X, Y का कितना प्रतिशत है, तुरंत निकालें।',
       faqs: [['प्रतिशत का फॉर्मूला क्या है?', 'प्रतिशत = (मान / कुल) × 100।']],
     },
-    keywords: ['percentage calculator', 'calculate percentage'],
+    keywords: ['percentage calculator', 'calculate percentage', 'percentage kaise nikale', 'pratishat kaise nikale'],
   },
   {
     slug: 'json-formatter',
@@ -335,7 +335,7 @@ export const TOOLS = [
       description: 'टेक्स्ट के शब्द, अक्षर, वाक्य, पैराग्राफ गिनें और केस बदलें।',
       faqs: [['क्या यह हिंदी टेक्स्ट पर काम करता है?', 'हाँ, यह अंग्रेजी और हिंदी दोनों शब्दों और वाक्यों को सटीक गिनता है।']],
     },
-    keywords: ['word counter', 'character counter', 'case converter'],
+    keywords: ['word counter', 'character counter', 'case converter', 'shabd kaise gine'],
   },
   {
     slug: 'password-generator',
@@ -352,7 +352,7 @@ export const TOOLS = [
       description: 'अपने ब्राउज़र में तुरंत मजबूत और सुरक्षित रैंडम पासवर्ड बनाएं।',
       faqs: [['क्या बनाए गए पासवर्ड कहीं सेव होते हैं?', 'नहीं। पासवर्ड आपके ब्राउज़र में लोकल रूप से बनते हैं और कहीं नहीं भेजे जाते।']],
     },
-    keywords: ['password generator', 'strong password', 'random password'],
+    keywords: ['password generator', 'strong password', 'random password', 'majboot password kaise banaye'],
   },
   {
     slug: 'base64-encoder',
@@ -386,7 +386,7 @@ export const TOOLS = [
       description: 'मेट्रिक या इम्पीरियल यूनिट में अपना BMI और स्वस्थ वजन की रेंज तुरंत निकालें।',
       faqs: [['स्वस्थ BMI कितना होता है?', '18.5 से 24.9 के बीच का BMI सामान्य और स्वस्थ माना जाता है।']],
     },
-    keywords: ['bmi calculator', 'body mass index', 'healthy weight calculator'],
+    keywords: ['bmi calculator', 'body mass index', 'healthy weight calculator', 'vajan aur height check'],
   },
   {
     slug: 'unit-converter',
@@ -420,7 +420,7 @@ export const TOOLS = [
       description: 'सीधे अपने ब्राउज़र में हर PDF पेज को साफ HD JPG या PNG इमेज में बदलें।',
       faqs: [['क्या मेरी PDF फाइल अपलोड होती है?', 'नहीं। सभी PDF पेज आपके ब्राउज़र में ही लोकल रूप से कन्वर्ट होते हैं।']],
     },
-    keywords: ['pdf to jpg', 'pdf to png', 'pdf to image'],
+    keywords: ['pdf to jpg', 'pdf to png', 'pdf to image', 'pdf se photo kaise banaye'],
   },
   {
     slug: 'text-to-speech',
@@ -437,7 +437,7 @@ export const TOOLS = [
       description: 'स्पीड और पिच कंट्रोल के साथ किसी भी अंग्रेजी या हिंदी टेक्स्ट को आवाज़ में सुनें।',
       faqs: [['क्या इसमें हिंदी आवाज़ उपलब्ध है?', 'हाँ, हिंदी (भारत) चुनकर आप देवनागरी टेक्स्ट को आवाज़ में सुन सकते हैं।']],
     },
-    keywords: ['text to speech', 'tts online', 'hindi text to speech'],
+    keywords: ['text to speech', 'tts online', 'hindi text to speech', 'likhe hue ko aawaz me sune'],
   },
   {
     slug: 'color-picker',
@@ -471,7 +471,7 @@ export const TOOLS = [
       description: 'URL, UPI लिंक और टेक्स्ट के लिए कस्टम रंगों के साथ कभी न एक्सपायर होने वाले QR कोड बनाएं।',
       faqs: [['क्या ये QR कोड एक्सपायर होते हैं?', 'नहीं। ये स्टैटिक QR कोड हैं जो कभी एक्सपायर नहीं होते।']],
     },
-    keywords: ['qr code generator', 'free qr code', 'upi qr code generator'],
+    keywords: ['qr code generator', 'free qr code', 'upi qr code generator', 'qr code kaise banaye'],
   },
   {
     slug: 'sign-pdf',
@@ -488,7 +488,7 @@ export const TOOLS = [
       description: 'माउस या टच से अपना हस्ताक्षर बनाएं, किसी भी PDF पेज पर रखें और तुरंत डाउनलोड करें।',
       faqs: [['क्या मेरी साइन की हुई PDF सर्वर पर अपलोड होती है?', 'नहीं। हस्ताक्षर 100% आपके ब्राउज़र में ही होते हैं।']],
     },
-    keywords: ['sign pdf', 'esign pdf', 'add signature to pdf'],
+    keywords: ['sign pdf', 'esign pdf', 'add signature to pdf', 'pdf par sign kaise kare'],
   },
   {
     slug: 'remove-background',
@@ -505,7 +505,7 @@ export const TOOLS = [
       description: 'किसी भी इमेज का बैकग्राउंड हटाएं और साफ ट्रांसपेरेंट PNG तुरंत डाउनलोड करें।',
       faqs: [['दूसरा बैकग्राउंड कलर कैसे चुनें?', 'इमेज प्रीव्यू पर कहीं भी क्लिक करें या BG Color पिकर से रंग चुनें और Tolerance सेट करें।']],
     },
-    keywords: ['transparent png', 'remove background', 'png background remover'],
+    keywords: ['transparent png', 'remove background', 'png background remover', 'background kaise hataye'],
   },
   {
     slug: 'excel-editor',
@@ -522,7 +522,7 @@ export const TOOLS = [
       description: 'अपने ब्राउज़र में Excel (.xlsx) और CSV फाइल एडिट करें: डुप्लिकेट हटाएं, सॉर्ट करें, फाइंड एंड रिप्लेस और टोटल जोड़ें।',
       faqs: [['क्या मेरी एक्सेल फाइल सर्वर पर अपलोड होती है?', 'नहीं। सभी एडिटिंग और एक्सपोर्ट 100% आपके ब्राउज़र में लोकल होते हैं।']],
     },
-    keywords: ['excel editor online', 'csv editor', 'edit xlsx online free'],
+    keywords: ['excel editor online', 'csv editor', 'edit xlsx online free', 'excel online edit kaise kare'],
   },
   {
     slug: 'ocr-scanner',
@@ -539,7 +539,7 @@ export const TOOLS = [
       description: 'अपने ब्राउज़र में किसी भी फोटो, स्क्रीनशॉट या स्कैन किए गए दस्तावेज़ से अंग्रेजी और हिंदी टेक्स्ट निकालें।',
       faqs: [['क्या मेरी फोटो सर्वर पर अपलोड होती है?', 'नहीं। OCR 100% आपके ब्राउज़र में लोकल चलता है।']],
     },
-    keywords: ['image to text', 'ocr online', 'hindi ocr', 'extract text from image'],
+    keywords: ['image to text', 'ocr online', 'hindi ocr', 'extract text from image', 'photo se text kaise nikale'],
   },
 ];
 

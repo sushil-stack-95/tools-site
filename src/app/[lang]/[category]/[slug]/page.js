@@ -35,7 +35,7 @@ export async function generateMetadata({ params }) {
   return {
     title: toolData.title,
     description: toolData.description,
-    keywords: toolData.keywords,
+    keywords: [...(t.keywords || []), t.en?.name, t.hi?.name].filter(Boolean),
     alternates: {
       canonical: canonicalUrl,
       languages: {
@@ -83,6 +83,7 @@ export default async function ToolPage({ params }) {
     throw new Error(`Missing guide content for ${lang}/${slug}: ${error.message}`);
   }
   
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://onlinetooldesk.com';
   const faqLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -91,6 +92,27 @@ export default async function ToolPage({ params }) {
       name: q,
       acceptedAnswer: { '@type': 'Answer', text: a },
     })),
+  };
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: dict.breadcrumb.home, item: `${baseUrl}/${lang}` },
+      { '@type': 'ListItem', position: 2, name: catData.name, item: `${baseUrl}/${lang}/${category}` },
+      { '@type': 'ListItem', position: 3, name: toolData.name, item: `${baseUrl}/${lang}/${category}/${slug}` },
+    ],
+  };
+
+  const appLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: toolData.name,
+    description: toolData.description,
+    url: `${baseUrl}/${lang}/${category}/${slug}`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
   };
   
   const TOOL_ICONS = {
@@ -131,7 +153,7 @@ export default async function ToolPage({ params }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([faqLd, breadcrumbLd, appLd]) }}
       />
       <p className="muted">
         <Link href={`/${lang}`}>{dict.breadcrumb.home}</Link> /{' '}
