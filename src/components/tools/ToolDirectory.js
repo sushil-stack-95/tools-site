@@ -41,6 +41,7 @@ const TOOL_ICONS = {
   'remove-background': '🪄',
   'excel-editor': '📊',
   'ocr-scanner': '🔍',
+  'drone-show': '🛸',
 };
 
 export default function ToolDirectory({ lang, dict, categories, tools, products = [] }) {

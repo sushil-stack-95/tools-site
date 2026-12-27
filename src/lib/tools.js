@@ -544,6 +544,23 @@ export const TOOLS = [
     },
     keywords: ['image to text', 'ocr online', 'hindi ocr', 'extract text from image', 'photo se text kaise nikale'],
   },
+  {
+    slug: 'drone-show',
+    category: 'image',
+    en: {
+      name: 'Drone Show Image Maker',
+      title: 'Drone Show Image to 3D Particles - Turn Any Photo into a Sky Light Show',
+      description: 'Upload any image and watch thousands of glowing drone particles fly into formation across a full-screen night sky.',
+      faqs: [['How does the Drone Show tool work?', 'It samples your image pixels in the browser and animates glowing particles into formation with mouse interaction and fullscreen mode.']],
+    },
+    hi: {
+      name: 'ड्रोन शो इमेज मेकर',
+      title: 'ड्रोन शो इमेज से 3D पार्टिकल - किसी भी फोटो को आसमान के ड्रोन शो में बदलें',
+      description: 'कोई भी फोटो अपलोड करें और हजारों चमकते ड्रोन पार्टिकल्स को पूरी स्क्रीन पर उस फोटो का आकार बनाते देखें।',
+      faqs: [['ड्रोन शो टूल कैसे काम करता है?', 'यह आपके ब्राउज़र में फोटो के पिक्सल पढ़कर चमकते ड्रोन पार्टिकल्स को एनिमेट करता है।']],
+    },
+    keywords: ['drone show image', 'image to particles', 'pixel particle art', 'photo to drone show'],
+  },
 ];
 
 export const getTool = (category, slug) => TOOLS.find((t) => t.category === category && t.slug === slug);

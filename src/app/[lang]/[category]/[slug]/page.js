@@ -151,6 +151,7 @@ export default async function ToolPage({ params }) {
     'remove-background': '🪄',
     'excel-editor': '📊',
     'ocr-scanner': '🔍',
+    'drone-show': '🛸',
   };
   const related = toolsByCategory(category).filter((x) => x.slug !== slug);
   

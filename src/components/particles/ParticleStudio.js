@@ -147,9 +147,19 @@ export default function ParticleStudio({ lang }) {
 
     const draw = () => {
       const w = canvas.clientWidth || 720;
-      const h = canvas.clientHeight || 420;
+      const h = canvas.clientHeight || 480;
+      ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = preset.bg;
       ctx.fillRect(0, 0, w, h);
+
+      // Subtle ambient radial glow
+      const bgGrad = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, Math.max(w, h) * 0.55);
+      bgGrad.addColorStop(0, `${preset.colors[0]}18`);
+      bgGrad.addColorStop(1, 'transparent');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.globalCompositeOperation = 'lighter';
 
       angleY += 0.008 * speed + (pointerRef.current.active ? pointerRef.current.x * 0.0001 : 0);
       const targetX = pointerRef.current.active ? pointerRef.current.y * 0.002 : 0.25;
@@ -170,13 +180,23 @@ export default function ParticleStudio({ lang }) {
         if (scale <= 0) continue;
         const sx = x1 * scale + cx;
         const sy = y2 * scale + cy;
+        const r = Math.max(0.8, p.size * scale);
 
         ctx.fillStyle = preset.colors[p.colorIdx];
-        ctx.globalAlpha = Math.max(0.2, Math.min(1, scale * 0.95));
+        ctx.globalAlpha = Math.max(0.15, Math.min(0.95, scale * 0.85));
         ctx.beginPath();
-        ctx.arc(sx, sy, p.size * scale, 0, Math.PI * 2);
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
         ctx.fill();
+
+        // Soft outer glow on closer particles
+        if (scale > 0.75) {
+          ctx.globalAlpha = 0.14;
+          ctx.beginPath();
+          ctx.arc(sx, sy, r * 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
+      ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
       animId = requestAnimationFrame(draw);
     };
@@ -240,6 +260,13 @@ export default function ParticleStudio({ lang }) {
           </label>
           <button type="button" className="btn" onClick={downloadWallpaper}>
             📸 Download PNG Wallpaper
+          </button>
+          <button
+            type="button"
+            className="tab-btn"
+            onClick={() => canvasRef.current?.requestFullscreen?.()}
+          >
+            ⛶ Fullscreen
           </button>
         </div>
 

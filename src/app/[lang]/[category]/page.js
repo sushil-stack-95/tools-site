@@ -80,6 +80,7 @@ const TOOL_ICONS = {
   'remove-background': '🪄',
   'excel-editor': '📊',
   'ocr-scanner': '🔍',
+  'drone-show': '🛸',
 };
 
 function formatSlug(slug) {

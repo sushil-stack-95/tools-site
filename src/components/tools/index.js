@@ -34,6 +34,7 @@ export const TOOL_COMPONENTS = {
   'remove-background': m(() => import('./RemoveBackground')),
   'excel-editor': dynamic(() => import('./ExcelEditor'), { ssr: false, loading: () => <p className="muted">Loading Excel Editor...</p> }),
   'ocr-scanner': dynamic(() => import('./OcrScanner'), { ssr: false, loading: () => <p className="muted">Loading OCR Scanner...</p> }),
+  'drone-show': dynamic(() => import('./DroneShow'), { ssr: false, loading: () => <p className="muted">Loading Drone Show...</p> }),
 };
 
 export default function ToolRenderer({ slug, dict, lang }) {
