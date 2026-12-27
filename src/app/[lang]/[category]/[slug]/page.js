@@ -24,10 +24,10 @@ export async function generateMetadata({ params }) {
   
   if (!t) return {};
   
-  // Tools have flat structure
-  const toolData = t;
+  // Tool registry stores localized fields under the language key.
+  const toolData = t[lang] || t.en;
   
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://onlinetooldesk.com';
   const canonicalUrl = `${baseUrl}/${lang}/${category}/${slug}`;
   const enUrl = `${baseUrl}/en/${category}/${slug}`;
   const hiUrl = `${baseUrl}/hi/${category}/${slug}`;
@@ -67,8 +67,8 @@ export default async function ToolPage({ params }) {
 
   if (!t) notFound();
 
-  // Tools have flat structure, not per-language nested
-  const toolData = t;
+  // Render the content for the active language, with English as a safe fallback.
+  const toolData = t[lang] || t.en;
 
   const catData = CATEGORIES[category]?.[lang] || CATEGORIES[category]?.en || { name: category };
 
