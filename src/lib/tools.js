@@ -98,9 +98,12 @@ export const TOOLS = [
     },
     hi: {
       name: 'FD कैलकुलेटर',
-      title: 'FD कैलकुलेटर - फिक्स्ड डिपॉजिट मैच्योरिटी और ब्याज कैलकुलेटर',
-      description: 'अपनी फिक्स्ड डिपॉजिट (FD) की मैच्योरिटी राशि और कुल ब्याज कैलकुलेट करें।',
-      faqs: [['क्या FD पर ब्याज कंपाउंड होता है?', 'अधिकांश बैंक फिक्स्ड डिपॉजिट पर तिमाही (quarterly) कंपाउंडिंग का उपयोग करते हैं।']],
+      title: 'FD कैलकुलेटर - 1 लाख / 50 हजार FD का 5-10 साल का ब्याज व मासिक भुगतान जानें',
+      description: 'अपनी फिक्स्ड डिपॉजिट (FD) की मैच्योरिटी राशि, मासिक ब्याज और 5-10 साल का कुल रिटर्न तुरंत कैलकुलेट करें।',
+      faqs: [
+        ['1 लाख की FD पर 5 साल में कितना ब्याज मिलता है?', '7% सालाना ब्याज दर (तिमाही कंपाउंडिंग) पर ₹1,00,000 की FD 5 साल में लगभग ₹1,41,478 हो जाती है (₹41,478 ब्याज)।'],
+        ['क्या FD पर मासिक ब्याज (Monthly Payout) मिल सकता है?', 'हाँ, अधिकांश बैंक तिमाही या मासिक ब्याज भुगतान (Monthly Income FD) का विकल्प देते हैं।'],
+      ],
     },
     keywords: ['fd calculator', 'fixed deposit interest calculator', 'fd ka byaj kaise nikale', 'fd maturity'],
   },
@@ -162,9 +165,9 @@ export const TOOLS = [
     category: 'image',
     en: {
       name: 'JPG to PNG Converter',
-      title: 'JPG to PNG Converter - Convert Image Formats Online',
-      description: 'Convert JPG, PNG, and WebP images from one format to another.',
-      faqs: [['Which formats are supported?', 'JPG, PNG, and WebP are supported right in your browser.']],
+      title: 'Free JPG to PNG Converter Online - Instant, No Upload (PNG, JPG, WebP)',
+      description: 'Convert JPG, PNG, WebP, AVIF, and BMP images instantly in your browser with quality, rotation, and background color controls.',
+      faqs: [['Which formats are supported?', 'JPG, PNG, WebP, AVIF, and BMP are supported 100% locally in your browser.']],
     },
     hi: {
       name: 'JPG से PNG कन्वर्टर',
