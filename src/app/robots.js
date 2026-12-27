@@ -1,3 +1,8 @@
 export default function robots() {
-  return { rules: { userAgent: '*', allow: '/' }, sitemap: `${process.env.NEXT_PUBLIC_SITE_URL}/sitemap.xml` };
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://onlinetooldesk.com').replace(/\/$/, '');
+
+  return {
+    rules: { userAgent: '*', allow: '/' },
+    sitemap: `${baseUrl}/sitemap.xml`,
+  };
 }
