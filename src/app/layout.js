@@ -22,8 +22,10 @@ const dmSans = DM_Sans({
   display: 'swap',
 });
 
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://onlinetooldesk.com').replace(/\/$/, '');
+
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL),
+  metadataBase: new URL(SITE_URL),
   title: { default: 'ToolDesk - Free Online Calculators & Tools', template: '%s | ToolDesk' },
   description: 'Free EMI, SIP, GST calculators and image/PDF tools. All tools run in your browser.',
 };
