@@ -1,7 +1,7 @@
-import { TOOLS, CATEGORIES, getAllPaths } from '@/lib/tools';
+import { TOOLS, CATEGORIES } from '@/lib/tools';
 
 export default function sitemap() {
-  const base = process.env.NEXT_PUBLIC_SITE_URL;
+  const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://onlinetooldesk.com').replace(/\/$/, '');
   const langs = ['en', 'hi'];
   const urls = [];
   
