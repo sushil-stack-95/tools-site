@@ -35,6 +35,21 @@ export const TOOL_COMPONENTS = {
   'excel-editor': dynamic(() => import('./ExcelEditor'), { ssr: false, loading: () => <p className="muted">Loading Excel Editor...</p> }),
   'ocr-scanner': dynamic(() => import('./OcrScanner'), { ssr: false, loading: () => <p className="muted">Loading OCR Scanner...</p> }),
   'drone-show': dynamic(() => import('./DroneShow'), { ssr: false, loading: () => <p className="muted">Loading Drone Show...</p> }),
+  'exam-photo-maker': m(() => import('./ExamPhotoMaker')),
+  'passport-photo-sheet': m(() => import('./PassportPhotoSheet')),
+  'krutidev-to-unicode': m(() => import('./KrutiDevConverter')),
+  'upi-qr-generator': m(() => import('./UpiQrGenerator')),
+  'exif-remover': m(() => import('./ExifRemover')),
+  'text-encryptor': m(() => import('./TextEncryptor')),
+  'fake-data-generator': m(() => import('./FakeDataGenerator')),
+  'audio-visualizer': m(() => import('./AudioVisualizer')),
+  'screen-recorder': m(() => import('./ScreenRecorder')),
+  'instagram-grid-splitter': m(() => import('./InstagramGridSplitter')),
+  'thumbnail-previewer': m(() => import('./ThumbnailPreviewer')),
+  'salary-calculator': m(() => import('./SalaryCalculator')),
+  'rent-receipt-generator': m(() => import('./RentReceiptGenerator')),
+  'diff-checker': m(() => import('./DiffChecker')),
+  'app-icon-generator': m(() => import('./AppIconGenerator')),
 };
 
 export default function ToolRenderer({ slug, dict, lang }) {

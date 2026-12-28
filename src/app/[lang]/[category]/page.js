@@ -81,6 +81,21 @@ const TOOL_ICONS = {
   'excel-editor': '📊',
   'ocr-scanner': '🔍',
   'drone-show': '🛸',
+  'exam-photo-maker': '🪪',
+  'passport-photo-sheet': '🖼️',
+  'krutidev-to-unicode': '🔤',
+  'upi-qr-generator': '💸',
+  'exif-remover': '🛡️',
+  'text-encryptor': '🔒',
+  'fake-data-generator': '🧪',
+  'audio-visualizer': '🎵',
+  'screen-recorder': '🎥',
+  'instagram-grid-splitter': '▦',
+  'thumbnail-previewer': '▶️',
+  'salary-calculator': '💵',
+  'rent-receipt-generator': '🏠',
+  'diff-checker': '⚖️',
+  'app-icon-generator': '📲',
 };
 
 function formatSlug(slug) {
